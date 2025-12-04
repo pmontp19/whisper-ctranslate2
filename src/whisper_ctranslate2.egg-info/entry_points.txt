@@ -1,0 +1,3 @@
+[console_scripts]
+whisper-ctranslate2 = whisper_ctranslate2.whisper_ctranslate2:main
+whisper-ctranslate2-api = whisper_ctranslate2.api.main:run

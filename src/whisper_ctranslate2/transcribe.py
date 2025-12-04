@@ -148,8 +148,9 @@ class Transcribe:
             model = self.model
             vad = options.vad_filter
 
-        batch_size = (
-            {"batch_size": self.batch_size} if self.batch_size is not None else {}
+        # Only add batch_size parameter for batched model
+        batch_size_params = (
+            {"batch_size": self.batch_size} if self.batched_model and self.batch_size is not None else {}
         )
 
         segments, info = model.transcribe(
@@ -179,7 +180,7 @@ class Transcribe:
             hallucination_silence_threshold=options.hallucination_silence_threshold,
             vad_filter=vad,
             vad_parameters=vad_parameters,
-            **batch_size,
+            **batch_size_params,
             multilingual=options.multilingual,
         )
 

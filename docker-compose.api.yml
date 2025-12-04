@@ -1,0 +1,55 @@
+version: '3.8'
+
+services:
+  whisper-api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    ports:
+      - "8000:8000"
+    environment:
+      - HOST=0.0.0.0
+      - PORT=8000
+      - MAX_WORKERS=2
+      - UPLOAD_DIR=/app/uploads
+      - MODEL_CACHE_DIR=/app/models
+      - JOB_TIMEOUT=3600
+      - JOB_RETENTION=86400
+    volumes:
+      - ./uploads:/app/uploads
+      - ./models:/app/models
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 8G
+          cpus: '4'
+        reservations:
+          memory: 4G
+          cpus: '2'
+
+  # Alternative with GPU support (uncomment if using NVIDIA GPU)
+  # whisper-api-gpu:
+  #   build:
+  #     context: .
+  #     dockerfile: Dockerfile.api-gpu
+  #   ports:
+  #     - "8000:8000"
+  #   environment:
+  #     - HOST=0.0.0.0
+  #     - PORT=8000
+  #     - MAX_WORKERS=1
+  #     - UPLOAD_DIR=/app/uploads
+  #     - MODEL_CACHE_DIR=/app/models
+  #     - CUDA_VISIBLE_DEVICES=0
+  #   volumes:
+  #     - ./uploads:/app/uploads
+  #     - ./models:/app/models
+  #   deploy:
+  #     resources:
+  #       reservations:
+  #         devices:
+  #           - driver: nvidia
+  #             count: 1
+  #             capabilities: [gpu]
+  #   restart: unless-stopped

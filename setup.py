@@ -37,7 +37,8 @@ setup(
         "Programming Language :: Python :: 3.14",
         "Topic :: Scientific/Engineering :: Artificial Intelligence",
     ],
-    packages=["src/whisper_ctranslate2"],
+    packages=["whisper_ctranslate2"],
+    package_dir={"": "src"},
     include_package_data=True,
     install_requires=[
         str(r)
@@ -47,10 +48,19 @@ setup(
     ],
     extras_require={
         "dev": ["flake8==7.*", "black==24.*", "isort==5.13", "nose2", "twine"],
+        "api": [
+            "fastapi>=0.104.0",
+            "uvicorn[standard]>=0.24.0",
+            "python-multipart>=0.0.6",
+            "aiofiles>=23.0.0",
+            "pydantic>=2.0.0",
+            "gunicorn>=21.0.0",
+        ],
     },
     entry_points={
         "console_scripts": [
-            "whisper-ctranslate2=src.whisper_ctranslate2.whisper_ctranslate2:main",
+            "whisper-ctranslate2=whisper_ctranslate2.whisper_ctranslate2:main",
+            "whisper-ctranslate2-api=whisper_ctranslate2.api.main:run",
         ]
     },
 )
